@@ -6,6 +6,8 @@ import { theme } from "styles";
 import Logo from "components/logo/logo";
 import Hamburger from "components/hamburger/hamburger";
 import Backdrop from "components/backdrop/backdrop";
+import { navLinks } from "./navLinks";
+import { CV_PATH } from "../../data/cv.mjs";
 
 const { fonts, colors, flexCenter, initialAnimationDuration, delay } = theme;
 
@@ -56,6 +58,11 @@ const ul = css`
     font-family: ${fonts.primary};
     font-size: 1.3rem;
     padding: 1rem 2rem;
+    white-space: nowrap;
+
+    @media screen and (max-width: 1280px) {
+      padding: 1rem 1.2rem;
+    }
 
     a {
       text-decoration: none;
@@ -92,7 +99,7 @@ const ul = css`
     }
   }
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 1100px) {
     display: none;
   }
 `;
@@ -100,7 +107,7 @@ const ul = css`
 const responsiveList = css`
   display: none;
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 1100px) {
     ${flexCenter}
     flex-flow: column nowrap;
     align-items: flex-start;
@@ -154,7 +161,7 @@ const responsiveList = css`
 
 const Sidebar = styled.div`
   display: none;
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 1100px) {
     display: block;
     position: fixed;
     top: 0;
@@ -204,66 +211,19 @@ const Header = ({ show }) => {
       <nav css={nav}>
         <Logo data-aos="zoom-in" data-aos-duration="500" data-aos-delay="200" />
         <ul css={ul}>
-          <li
-            data-aos="fade-down"
-            data-aos-easing="ease-in-cubic"
-            data-aos-delay={delay(800)}
-            data-aos-duration={initialAnimationDuration}
-          >
-            <a href="#about">
-              <span>0.</span> About
-            </a>
-          </li>
-          <li
-            data-aos="fade-down"
-            data-aos-easing="ease-in-cubic"
-            data-aos-delay={delay(900)}
-            data-aos-duration={initialAnimationDuration}
-          >
-            <a href="#ai-engineering">
-              <span>1.</span> AI
-            </a>
-          </li>
-          <li
-            data-aos="fade-down"
-            data-aos-easing="ease-in-cubic"
-            data-aos-delay={delay(1000)}
-            data-aos-duration={initialAnimationDuration}
-          >
-            <a href="#work">
-              <span>2.</span> Portfolio
-            </a>
-          </li>
-          <li
-            data-aos="fade-down"
-            data-aos-easing="ease-in-cubic"
-            data-aos-delay={delay(1200)}
-            data-aos-duration={initialAnimationDuration}
-          >
-            <a href="#education">
-              <span>3.</span> Education
-            </a>
-          </li>
-          <li
-            data-aos="fade-down"
-            data-aos-easing="ease-in-cubic"
-            data-aos-delay={delay(1400)}
-            data-aos-duration={initialAnimationDuration}
-          >
-            <a href="#workExperience">
-              <span>4.</span> Work Experience
-            </a>
-          </li>
-          <li
-            data-aos="fade-down"
-            data-aos-easing="ease-in-cubic"
-            data-aos-delay={delay(1600)}
-            data-aos-duration={initialAnimationDuration}
-          >
-            <a href="#contact">
-              <span>5.</span> Contact
-            </a>
-          </li>
+          {navLinks.map(({ href, label }, index) => (
+            <li
+              key={href}
+              data-aos="fade-down"
+              data-aos-easing="ease-in-cubic"
+              data-aos-delay={delay(900 + index * 150)}
+              data-aos-duration={initialAnimationDuration}
+            >
+              <a href={href}>
+                <span>{index + 1}.</span> {label}
+              </a>
+            </li>
+          ))}
           <li
             data-aos="fade-left"
             data-aos-easing="ease-in-cubic"
@@ -271,7 +231,7 @@ const Header = ({ show }) => {
             data-aos-duration={initialAnimationDuration}
           >
             <a
-              href="/Lymperopoulos_G_CV_2026.pdf"
+              href={CV_PATH}
               // href="#"
               target="_blank"
               rel="nofollow noopener noreferrer"
@@ -298,39 +258,16 @@ const Header = ({ show }) => {
       >
         <Sidebar>
           <ul css={responsiveList}>
-            <li>
-              <a href="#about" onClick={closeSideBar}>
-                <span>0.</span> About
-              </a>
-            </li>
-            <li>
-              <a href="#ai-engineering" onClick={closeSideBar}>
-                <span>1.</span> AI
-              </a>
-            </li>
-            <li>
-              <a href="#work" onClick={closeSideBar}>
-                <span>2.</span> Portfolio
-              </a>
-            </li>
-            <li>
-              <a href="#education" onClick={closeSideBar}>
-                <span>3.</span> Education
-              </a>
-            </li>
-            <li>
-              <a href="#workExperience" onClick={closeSideBar}>
-                <span>4.</span> Work Experience
-              </a>
-            </li>
-            <li>
-              <a href="#contact" onClick={closeSideBar}>
-                <span>5.</span> Contact
-              </a>
-            </li>
+            {navLinks.map(({ href, label }, index) => (
+              <li key={href}>
+                <a href={href} onClick={closeSideBar}>
+                  <span>{index + 1}.</span> {label}
+                </a>
+              </li>
+            ))}
             <li>
               <a
-                href="/Lymperopoulos_G_CV_2026.pdf"
+                href={CV_PATH}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
               >

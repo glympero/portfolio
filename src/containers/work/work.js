@@ -108,7 +108,7 @@ const Work = () => {
           data-aos-duration='350'
           data-aos-delay='500'
         >
-          Portfolio
+          Earlier work
         </Title>
       </Grid>
       <Grid>

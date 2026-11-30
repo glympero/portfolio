@@ -1,4 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
+import { CV_PATH } from "../../data/cv.mjs";
+import AnswerSources from "./AnswerSources";
+import HowThisWorks from "./HowThisWorks";
 
 const monoFont =
   'Menlo, Monaco, "SF Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace';
@@ -8,7 +11,6 @@ const MAX_LEN = 500;
 const COOLDOWN_MS = 3000;
 const MAX_QUESTIONS = 5;
 const STORAGE_KEY = "george-portfolio-chat";
-const CV_PATH = "/Lymperopoulos_G_CV_2026.pdf";
 
 export default function ChatWithGeorge() {
   const [messages, setMessages] = useState([]);
@@ -58,7 +60,7 @@ export default function ChatWithGeorge() {
   useEffect(scrollToBottom, [messages, isTooShort, limitReached]);
 
   const renderContent = (text) => {
-    if (!text.includes(CV_PATH)) return text;
+    if (typeof text !== "string" || !text.includes(CV_PATH)) return text;
 
     const parts = text.split(CV_PATH);
     return (
@@ -118,7 +120,8 @@ export default function ChatWithGeorge() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
-          history: history.map((m) => ({
+          // Prior turns only; the server appends the new message itself.
+          history: messages.map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -126,12 +129,15 @@ export default function ChatWithGeorge() {
         signal: controller.signal,
       });
 
-      const data = await res.json();
+      const data = res.ok ? await res.json() : null;
 
       const botMsg = {
         id: Date.now().toString() + "-bot",
         role: "assistant",
-        content: data.reply,
+        content:
+          data?.reply ??
+          "Sorry, something went wrong on my side. Please try again, or contact me directly.",
+        sources: Array.isArray(data?.sources) ? data.sources : [],
       };
 
       setMessages((prev) => [...prev, botMsg]);
@@ -167,6 +173,8 @@ export default function ChatWithGeorge() {
         fontSize: 13,
       }}
     >
+      <HowThisWorks />
+
       <div
         style={{
           height: 280,
@@ -235,6 +243,7 @@ export default function ChatWithGeorge() {
               }}
             >
               {renderContent(m.content)}
+              {m.role === "assistant" && <AnswerSources sources={m.sources} />}
             </div>
           </div>
         ))}

@@ -9,6 +9,7 @@ module.exports = {
     title: config.title,
     siteUrl: config.siteUrl,
     description: config.description,
+    keywords: config.keywords,
     author: config.author,
   },
   plugins: [

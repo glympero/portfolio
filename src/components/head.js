@@ -19,6 +19,7 @@ function Head({ description, lang, meta, title }) {
           siteMetadata {
             title
             description
+            keywords
             author
             siteUrl
           }
@@ -41,6 +42,10 @@ function Head({ description, lang, meta, title }) {
         {
           name: `description`,
           content: metaDescription,
+        },
+        {
+          name: `keywords`,
+          content: site.siteMetadata.keywords,
         },
         {
           property: `og:title`,
@@ -74,10 +79,18 @@ function Head({ description, lang, meta, title }) {
           name: `twitter:description`,
           content: metaDescription,
         },
+        // Kept in this array, not as <meta> children: react-helmet lets child
+        // <meta> tags replace the whole `meta` prop, which dropped the tags above.
+        {
+          "http-equiv": `content-language`,
+          content: `en`,
+        },
+        {
+          name: `google`,
+          content: `notranslate`,
+        },
       ].concat(meta)}
     >
-      <meta http-equiv="content-language" content="en"></meta>
-      <meta name="google" content="notranslate" />
       <link rel="shortcut icon" href={favicon} />
 
       <link

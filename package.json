@@ -12,7 +12,9 @@
     "start": "gatsby develop",
     "build": "gatsby build",
     "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "clean": "gatsby clean",
+    "eval:chat": "node scripts/eval-chat.mjs",
+    "test": "node --import ./test/support/register.mjs --experimental-test-module-mocks --test \"test/**/*.test.mjs\""
   },
   "dependencies": {
     "@emotion/react": "^11.11.3",

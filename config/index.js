@@ -1,11 +1,9 @@
 module.exports = {
-  title: `Georgios Lymperopoulos | Full Stack Developer`,
+  title: `Georgios Lymperopoulos | Lead Engineer · Full-stack & Applied AI`,
   siteUrl: "https://glympe-portfolio.netlify.app/",
-  description: `I am a highly motivated Full Stack Developer based in Athens, Greece, mainly using a wide range of JavaScript technologies and libraries.
-    I have experience working with HTML, CSS, JavaScript, React, Redux, TypeScript, GraphQL, Apollo, Angular, Jest, NestJS, SQL, C#, dotnet, Webpack, Node, PHP, Wordpress, Drupal.
-    `,
+  description: `Lead Engineer based in Athens, Greece, working full-stack and on applied AI. I build whole systems end to end with React/TypeScript, Java/Spring Boot, Python and GCP, plus the AI tooling around them: LLM features, MCP integrations and evaluated agent workflows.`,
   keywords:
-    "Georgios Lymperopoulos, Lymperopoulos, glympe, lympero, glympe77, Software Engineer, Full Stack Developer, SQL, C#, dotnet, Front End Developer, Front End Engineer, developer, software developer, web developer, javascript, greece, remote",
+    "Georgios Lymperopoulos, Lymperopoulos, glympe, lympero, glympe77, Lead Engineer, Software Engineer, full-stack, applied AI, LLM, MCP, RAG, React, TypeScript, Next.js, Node.js, Java, Spring Boot, Python, GCP, Vertex AI, BigQuery, micro-frontends, athens, greece, remote",
   author: `Georgios Lymperopoulos`,
   siteLanguage: "en_US",
   location: "Athens, GR",

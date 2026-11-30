@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "@emotion/styled";
 import { theme } from "styles/index";
+import { netcompany } from "./netcompany";
 
 const { colors, fonts } = theme;
 
@@ -10,6 +11,12 @@ const Section = styled.section`
   justify-content: center;
   flex-direction: column;
   padding: 0 5rem;
+
+  /* Long URLs in the timeline copy would otherwise push the page sideways on
+     narrow phones. */
+  .timeline-body p {
+    overflow-wrap: anywhere;
+  }
 
   @media screen and (max-width: 900px) {
     padding: 0 4rem;
@@ -57,7 +64,22 @@ const Title = styled.h3`
   }
 `;
 
-const Education = () => {
+const BodyLink = styled.a`
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    color: ${colors.grey};
+  }
+`;
+
+// Link only the project name inside the architecture-graph sentence.
+const [graphBefore, graphAfter] =
+  netcompany.architectureGraph.text.split("system-graph");
+
+const WorkExperience = () => {
   return (
     <Section id="workExperience">
       <Grid>
@@ -74,11 +96,15 @@ const Education = () => {
           <div className="timeline-item">
             <div className="timeline-icon"></div>
             <div className="timeline-content">
-              <h2>SENIOR FULL STACK DEVELOPER - TEAM LEAD</h2>
+              <h2>{netcompany.roles[0].title.toUpperCase()}</h2>
               <div className="timeline-panel">
                 <div className="timeline-heading">
-                  <h3 className="subheading">Netcompany Intrasoft</h3>
-                  <h5>July 2020 – Today</h5>
+                  <h3 className="subheading">{netcompany.company}</h3>
+                  {netcompany.roles.map(({ title, period }) => (
+                    <h5 key={title}>
+                      {title} · {period}
+                    </h5>
+                  ))}
                 </div>
                 <div className="timeline-body">
                   <p className="text-muted">
@@ -91,20 +117,16 @@ const Education = () => {
                     complex filing flows, shared frontend architecture, and
                     mentoring across a large delivery team.
                   </p>
-                  <p className="text-muted">Team size: 10+.</p>
                   <p className="text-muted">
-                    Beyond core product delivery, I have been building AI-based
-                    engineering workflows and production experiments that bridge
-                    application development, cloud data pipelines, and developer
-                    tooling.
-                  </p>
-                  <p className="text-muted">
-                    One example is the detractor-category-tagger: a Java-based
-                    Google Cloud Function with HTTP and Pub/Sub entry points
-                    that looks up NPS response data from BigQuery, classifies
-                    detractor feedback via Vertex AI / Gemini 2.5 Flash, and
-                    writes structured results back to BigQuery with confidence,
-                    reason, model name, and prompt-version metadata.
+                    {graphBefore}
+                    <BodyLink
+                      href={netcompany.architectureGraph.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      system-graph
+                    </BodyLink>
+                    {graphAfter}
                   </p>
                   <p className="text-muted">
                     I also maintain AI-augmented engineering workflows with MCP
@@ -319,4 +341,4 @@ const Education = () => {
   );
 };
 
-export default Education;
+export default WorkExperience;

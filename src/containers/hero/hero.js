@@ -2,6 +2,8 @@ import React from "react";
 import styled from "@emotion/styled";
 import { theme } from "styles";
 import LinkButton from "components/link-button/link-button";
+import { CV_PATH } from "../../data/cv.mjs";
+import { openChat } from "components/chat/ChatLauncher";
 
 const { colors, fonts, initialAnimationDuration, delay } = theme;
 
@@ -103,6 +105,21 @@ const Text = styled.p`
   }
 `;
 
+const Actions = styled.div`
+  display: flex;
+  flex-flow: row wrap;
+  column-gap: 2rem;
+
+  @media screen and (max-width: 600px) {
+    column-gap: 1.5rem;
+    /* LinkButton carries a 5rem top margin; tighten it on small screens,
+       where the buttons wrap onto separate rows. */
+    & > * {
+      margin-top: 2.5rem;
+    }
+  }
+`;
+
 const Hero = () => {
   return (
     <Section id="hero">
@@ -122,9 +139,7 @@ const Hero = () => {
           data-aos-delay={delay()}
           data-aos-duration={initialAnimationDuration}
         >
-          Lead Engineer & Frontend Architect with deep React, TypeScript, and
-          full-stack experience, expanding into AI Product Engineering and
-          Developer Productivity.
+          Lead Engineer · Full-stack & Applied AI
         </SubTitle>
         <Text
           data-aos="fade-right"
@@ -132,20 +147,45 @@ const Hero = () => {
           data-aos-delay={delay()}
           data-aos-duration={initialAnimationDuration}
         >
-          Focused on scalable frontend architecture, micro-frontends, and
-          design systems, alongside hands-on work with LLM-powered workflows,
-          MCP integrations, RAG, AI-assisted code review, and enterprise tool
-          automation.
+          I build whole systems end to end with React/TypeScript, Java/Spring
+          Boot, Python and GCP, and the AI tooling around them. I lead a team
+          at Netcompany in Athens, I care about architecture that stays
+          coherent as it grows, and I would rather show working code, tests
+          and evals than describe them.
         </Text>
-        <LinkButton
-          href="#contact"
-          data-aos="fade-up"
-          data-aos-easing="ease-in-cubic"
-          data-aos-delay={delay(200)}
-          data-aos-duration={initialAnimationDuration}
-        >
-          Contact Me
-        </LinkButton>
+        <Actions>
+          <LinkButton
+            href="#projects"
+            data-aos="fade-up"
+            data-aos-easing="ease-in-cubic"
+            data-aos-delay={delay(200)}
+            data-aos-duration={initialAnimationDuration}
+          >
+            View projects
+          </LinkButton>
+          <LinkButton
+            href={CV_PATH}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            data-aos="fade-up"
+            data-aos-easing="ease-in-cubic"
+            data-aos-delay={delay(200)}
+            data-aos-duration={initialAnimationDuration}
+          >
+            Download CV
+          </LinkButton>
+          <LinkButton
+            as="button"
+            type="button"
+            onClick={openChat}
+            data-aos="fade-up"
+            data-aos-easing="ease-in-cubic"
+            data-aos-delay={delay(200)}
+            data-aos-duration={initialAnimationDuration}
+          >
+            Chat with me
+          </LinkButton>
+        </Actions>
       </Box>
     </Section>
   );

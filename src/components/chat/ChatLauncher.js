@@ -4,8 +4,24 @@ import ChatWithGeorge from "./ChatWithGeorge";
 const monoFont =
   'Menlo, Monaco, "SF Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace';
 
+export const OPEN_CHAT_EVENT = "george-chat:open";
+
+export const openChat = () => {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(OPEN_CHAT_EVENT));
+  }
+};
+
 export default function ChatLauncher() {
   const [open, setOpen] = useState(false);
+
+  // Lets other parts of the page (e.g. the hero "Chat with me" CTA) open the chat.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const openChat = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;

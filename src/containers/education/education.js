@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from '@emotion/styled';
 import { theme } from 'styles/index';
+import { mlCoursework } from './learning';
 
 const { colors, fonts } = theme;
 
@@ -66,7 +67,7 @@ const Education = () => {
           data-aos-duration='350'
           data-aos-delay='500'
         >
-          Education
+          Education &amp; learning
         </Title>
       </Grid>
       <div className='container'>
@@ -78,7 +79,7 @@ const Education = () => {
               <div className='timeline-panel'>
                 <div className='timeline-heading'>
                   <h3 className='subheading'>MSc Computer Science</h3>
-                  <h5 className='subheading'>First Class - With Distinction</h5>
+                  <h5 className='subheading'>Master of Science with Distinction</h5>
                 </div>
                 <div className='timeline-body'>
                   <p className='text-muted'>
@@ -102,21 +103,22 @@ const Education = () => {
           <div className='timeline-item'>
             <div className='timeline-icon'></div>
             <div className='timeline-content right'>
-              <h2>CURRENT AI ENGINEERING ROADMAP</h2>
+              <h2>MACHINE LEARNING &amp; AI LEARNING</h2>
               <div className='timeline-panel'>
                 <div className='timeline-heading'>
-                  <h3 className='subheading'>Professional Development</h3>
-                  <h5 className='subheading'>Frontend Masters & Udemy Business</h5>
+                  <h3 className='subheading'>{mlCoursework.title}</h3>
+                  <h5 className='subheading'>{mlCoursework.provider}</h5>
                 </div>
                 <div className='timeline-body'>
+                  {mlCoursework.courses.map(({ name, status }) => (
+                    <p key={name} className='text-muted'>
+                      {name}: <strong>{status}</strong>
+                    </p>
+                  ))}
+                  <p className='text-muted'>{mlCoursework.note}</p>
                   <p className='text-muted'>
-                    Structured AI Engineering development path focused on
-                    Python, FastAPI, LLM application development, RAG,
-                    LangGraph, MCP, agentic workflows, evals, and production AI
-                    systems.
-                  </p>
-                  <p className='text-muted'>
-                    Selected courses: Practical Prompt Engineering, AI
+                    Other courses (Frontend Masters &amp; Udemy Business):
+                    Practical Prompt Engineering, AI
                     Engineering Fundamentals, AI Agents Fundamentals v2, AI
                     Agent: From Prototype to Production, Complete Intro to MCP,
                     Practical Guide to Python, Intermediate Python, Open Source

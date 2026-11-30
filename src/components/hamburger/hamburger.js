@@ -7,7 +7,7 @@ const { colors } = theme;
 const HamburgerButton = styled.button`
   display: none;
 
-  @media screen and (max-width: 720px) {
+  @media screen and (max-width: 1100px) {
     position: fixed;
     /*
     ** BackDrop z-index is 1600: if the sidebar is open, the hamburger index should be higher than the backdrop.
