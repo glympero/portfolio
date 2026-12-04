@@ -17,6 +17,13 @@ test("Netcompany mentions the architecture-graph tool, linking to system-graph w
   assert.doesNotMatch(text, /\d/);
 });
 
+test("Netcompany states the full-stack Spring Boot work", () => {
+  assert.match(netcompany.fullStack, /Spring Boot/);
+  assert.match(netcompany.fullStack, /hexagonal architecture/);
+  assert.match(netcompany.fullStack, /REST endpoints/);
+  assert.doesNotMatch(netcompany.fullStack, /Kafka|messaging/i);
+});
+
 test("the rendered Netcompany entry states no team-size number", async () => {
   const { default: React } = await import("react");
   const { renderToStaticMarkup } = await import("react-dom/server");
@@ -27,4 +34,5 @@ test("the rendered Netcompany entry states no team-size number", async () => {
   const entry = html.slice(html.indexOf("Netcompany"), html.indexOf("Technologies:"));
   assert.ok(entry.includes("EUIPO"), "found the Netcompany entry");
   assert.doesNotMatch(entry, /Team size/i);
+  assert.ok(entry.includes("hexagonal architecture"), "full-stack line is rendered");
 });

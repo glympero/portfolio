@@ -30,7 +30,7 @@ test("EUIPO and Software Factory cards both show a Professional chip", () => {
 
 test("EUIPO card links to the public site in a new tab", () => {
   const card = cardFor("euipo-modernisation");
-  const a = card.match(/<a[^>]*href="https:\/\/www\.euipo\.europa\.eu\/"[^>]*>/);
+  const a = card.match(/<a[^>]*href="https:\/\/www\.euipo\.europa\.eu\/en"[^>]*>/);
   assert.ok(a, "EUIPO link exists");
   assert.match(a[0], /target="_blank"/);
   assert.match(a[0], /rel="noopener noreferrer"/);

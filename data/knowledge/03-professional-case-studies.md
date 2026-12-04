@@ -5,7 +5,7 @@ Section: Professional case studies. Source: the Professional section of the port
 ## EUIPO website modernisation
 
 - Stack: Next.js, Storyblok, micro-frontends, OIDC.
-- Link: https://www.euipo.europa.eu/
+- Link: https://www.euipo.europa.eu/en
 - Problem: The EUIPO public website and its user area ran on a legacy Liferay portal. It needed a modern, maintainable frontend that teams could build on independently, on top of separate backend microservices.
 - My scope: technical lead for EUIPO front-office modernisation: the public website, digital filing flows for trademarks and designs, and the user area.
 

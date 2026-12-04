@@ -126,7 +126,7 @@ export const caseStudies = [
     links: [
       {
         label: "www.euipo.europa.eu",
-        url: "https://www.euipo.europa.eu/",
+        url: "https://www.euipo.europa.eu/en",
         ariaLabel: "EUIPO public website (opens in a new tab)",
       },
     ],

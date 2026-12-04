@@ -124,7 +124,7 @@ test("EUIPO links only to the public site and states no numbers", () => {
   const euipo = bySlug("euipo-modernisation");
   assert.deepEqual(
     euipo.links.map((l) => l.url),
-    ["https://www.euipo.europa.eu/"]
+    ["https://www.euipo.europa.eu/en"]
   );
   assert.doesNotMatch(copyOf(euipo), /\d/, "no traffic, team or MFE counts");
 });

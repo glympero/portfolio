@@ -117,6 +117,7 @@ const WorkExperience = () => {
                     complex filing flows, shared frontend architecture, and
                     mentoring across a large delivery team.
                   </p>
+                  <p className="text-muted">{netcompany.fullStack}</p>
                   <p className="text-muted">
                     {graphBefore}
                     <BodyLink

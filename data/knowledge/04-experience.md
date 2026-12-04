@@ -7,6 +7,7 @@ Section: Experience. Source: the Work Experience section of the portfolio site a
 - Location: Athens, Greece. Client: European Union Intellectual Property Office (EUIPO).
 - Technical lead for EUIPO front-office modernisation: the public website, digital filing flows for trademarks and designs, and the user area.
 - Leading modernisation work across the EUIPO ecosystem, including large-scale React and Next.js applications, complex filing flows, shared frontend architecture, and mentoring across a large delivery team.
+- Since early 2026 I work full-stack on the same front-office programme: Java/Spring Boot services and REST endpoints in a hexagonal architecture, integrating with other systems. I have not worked with Kafka or other messaging systems there.
 - EUIPO website modernisation: Liferay to Next.js with Storyblok, shared design-system and OIDC packages, micro-frontends over microservices, BroadcastChannel messaging. See the Professional case studies section.
 - Software Factory: I authored the next two iterations of the agent-based delivery workflow now used by all 50+ developers in my department. See the Professional case studies section.
 - Engineering tooling: built an internal architecture-graph tool across the department's microservice estate (dependencies, events, data access, infrastructure, with source evidence), later rewritten as the open-source system-graph.
